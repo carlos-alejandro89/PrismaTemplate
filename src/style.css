@@ -1,0 +1,192 @@
+@import "tailwindcss";
+:root {
+  --prisma-night: linear-gradient(180deg, #09090b, #0b0d13 25%, #0c101c 50%, #0d1426 75%, #0e1731);
+}
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-paper:#fff;
+  --color-soft:#f6f7f9;
+  --color-ink:#101214;
+  --color-muted:#505e73;
+  --color-line:#dcdfe4;
+  --color-accent:#006aff;
+  --color-on:#fff;
+  --color-danger:#bf2600;
+  --color-good:#107851;
+}
+:root[data-mode=dark]{
+  color-scheme:dark;
+  --color-paper:#171e30;
+  --color-soft:#101626;
+  --color-line:#343d54;
+  --color-ink:#eef1f6;
+  --color-muted:#b6c2cf;
+  --color-accent:#339aff;
+  --color-on:#101214;
+  --color-danger:#ff938a;
+  --color-good:#70dec1;
+}
+[data-theme=azul]    { --color-accent:#006aff; --accent-label:#0049c9; }
+[data-theme=violeta] { --color-accent:#750fff; --accent-label:#6000cf; }
+[data-theme=verde]   { --color-accent:#00bc62; --accent-label:#006237; --color-on:#101214; }
+[data-theme=naranja] { --color-accent:#ff6500; --accent-label:#a53700; --color-on:#101214; }
+
+[data-mode=dark] [data-theme=azul], :root[data-mode=dark][data-theme=azul] {
+  --color-accent:#339aff; --accent-label:#52adff;
+}
+[data-mode=dark] [data-theme=violeta], :root[data-mode=dark][data-theme=violeta] {
+  --color-accent:#a471ff; --accent-label:#b68aff;
+}
+[data-mode=dark] [data-theme=verde], :root[data-mode=dark][data-theme=verde] {
+  --color-accent:#00de82; --accent-label:#00de82;
+}
+[data-mode=dark] [data-theme=naranja], :root[data-mode=dark][data-theme=naranja] {
+  --color-accent:#ff7100; --accent-label:#ff882e;
+}
+:root :is(button.text-accent,.chosen,.state1,.tab[aria-current],td.text-accent) {
+  color: var(--accent-label, var(--color-accent));
+}
+:root[data-theme=naranja] button.primary {
+  background-color:#d63c00;
+  color:#fff;
+}
+[data-mode=dark] body {
+  min-height: 100dvh;
+  background: var(--prisma-night) fixed;
+}
+[data-mode=dark] aside.bg-paper {
+  background: var(--prisma-night);
+}
+@layer base{
+  *{@apply border-line}
+  body{@apply bg-paper text-ink text-sm}
+  h1,h2,strong{font-family:"Manrope Variable",sans-serif}
+  h2{@apply text-lg font-bold}
+  button,select{cursor:pointer}
+  button,a{@apply inline-flex items-center gap-2 font-medium rounded-md hover:bg-soft px-2 py-1.5}
+  svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.8}
+  :focus-visible{outline:2px solid var(--color-accent);outline-offset:1px}
+  form label{@apply block mb-5 font-medium}
+  form input:not([type=checkbox]),form select{@apply block mt-2 w-full border rounded-lg h-11 bg-paper px-3 font-normal}
+  option{@apply bg-paper text-ink}
+  th,td{@apply border-b px-3 py-2}
+  th{@apply text-muted font-semibold text-xs}
+  tr:hover{@apply bg-soft}
+  dialog::backdrop{background:#091e4277}
+}
+@layer components{
+  .hero {
+    isolation: isolate;
+    padding: clamp(32px, 5vh, 72px) 8%;
+    gap: clamp(24px, 5vh, 64px);
+    background:
+      radial-gradient(ellipse at 88% 12%, #fff 0%, transparent 52%),
+      radial-gradient(ellipse at 10% 95%, #daf5fb, transparent 55%),
+      linear-gradient(135deg, #eff5ff, color-mix(in srgb, var(--color-accent) 12%, #f2f3ff));
+  }
+  .hero > svg {
+    color: var(--color-accent);
+    opacity: .1;
+  }
+  .hero-art {
+    width: min(100%, 610px);
+    height: clamp(215px, 41dvh, 410px);
+    object-fit: contain;
+    align-self: center;
+    filter: drop-shadow(0 15px 20px rgb(26 53 110 / 9%));
+  }
+  [data-mode=dark] .hero {
+    background:
+      radial-gradient(ellipse at 55% 72%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 68%),
+      var(--prisma-night);
+  }
+  [data-mode=dark] .hero > svg { opacity: .16; }
+  .primary{@apply bg-accent text-on px-4 hover:brightness-95}
+  .destructive{@apply text-danger hover:bg-danger/10}
+  .panel{@apply bg-paper text-ink border rounded-xl shadow-xl}
+  .control{@apply flex items-center gap-2 border px-3 rounded-md h-9 focus-within:border-accent}
+  .project{@apply flex w-full py-2.5 text-[13px]}
+  .chosen{@apply text-accent bg-accent/10 hover:bg-accent/15}
+  .tab{@apply py-3 px-1 border-b-[3px] rounded-none border-transparent text-muted}
+  .tab[aria-current]{@apply text-accent border-accent}
+  .avatar{@apply inline-grid place-items-center rounded-full size-7 text-[11px] font-bold text-[#152744] shrink-0}
+  .person0{background:#b4d6ff}
+  .person1{background:#ffceaa}
+  .person2{background:#c3f4dd}
+  .person3{background:#dec9ff}
+  .person4{background:#ffbfd8}
+  .issue{@apply block bg-paper rounded-lg p-3.5 mb-2 w-full text-left font-normal border border-line/75 shadow-sm hover:border-accent cursor-grab active:cursor-grabbing}
+  .priority0{@apply text-danger}
+  .priority1{@apply text-[#d88700]}
+  .priority2{@apply text-accent}
+  .badge{@apply text-xs font-semibold rounded px-2 py-1}
+  .state0{@apply bg-line text-ink}
+  .state1{@apply bg-accent/10 text-accent}
+  .state2{background:#eed7fc;color:#58329a}
+  .state3{@apply bg-good/10 text-good}
+  .switch{@apply rounded-full bg-line w-12 h-6 p-0.5 hover:bg-line}
+  .switch span{@apply rounded-full size-5 grid place-items-center bg-paper motion-safe:transition-transform motion-safe:duration-300}
+  .switch svg{@apply size-3.5}
+  .switch[aria-checked=true]{@apply bg-accent}
+  .switch[aria-checked=true] span{transform:translateX(24px)}
+}
+
+/* Pesos de la interfaz de trabajo, independientes del login. */
+.workspace {
+  --font-weight-medium: 460;
+  --font-weight-semibold: 530;
+  --font-weight-bold: 630;
+  font-weight: 380;
+}
+.workspace .lucide { stroke-width: 1.55; }
+.workspace th, .workspace .badge { font-weight: 500; }
+.workspace td button { font-weight: 420; }
+.workspace .issue {
+  font-weight: 390;
+  box-shadow: 0 1px 2px rgb(9 30 66 / 6%);
+}
+.workspace .panel { box-shadow: 0 5px 18px rgb(9 30 66 / 12%); }
+
+[data-mode=light] .workspace aside {
+  background: linear-gradient(180deg, #fdfefe, #fafcff 25%, #f6faff 50%, #f1f7fe 75%, #edf5fe);
+}
+
+form label { font-weight: 420; }
+form :is(input:not([type=checkbox]), select),
+.control :is(input, select) { font-weight: 380; }
+
+form :is(input:not([type=checkbox]), select):focus,
+.control:focus-within {
+  border-color: var(--color-accent);
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 14%, transparent);
+  outline-offset: 0;
+}
+.control :is(input, select):focus { outline: none; }
+
+/* Estructura de dos barras y panel de contenido */
+[data-mode=light] .workspace { background: var(--color-soft); }
+[data-mode=light] .workspace-content { background: var(--color-paper); }
+[data-mode=dark] .workspace-content { background: var(--prisma-night); }
+.rail-link {
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.rail-link > span { padding: 10px; border-radius: 12px; }
+.rail-link svg { width: 20px; height: 20px; }
+.rail-link:hover { background: transparent; }
+.rail-link:hover > span { background: var(--color-line); }
+.rail-link[aria-current] { color: var(--accent-label); }
+.rail-link[aria-current] > span {
+  background: color-mix(in srgb,var(--color-accent) 13%,transparent);
+}
+
+.project-menu > svg {
+  color: var(--color-accent);
+  opacity: .085;
+  mask-image: linear-gradient(to bottom, #0005, #000 65%);
+}
+[data-mode=dark] .project-menu > svg { opacity: .14; }
